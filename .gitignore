@@ -1,0 +1,23 @@
+# Virtual environment
+venv/
+
+# Model weights (large binary files — download separately)
+model_councils/weights/*.pth
+model_councils/weights/*.pth.tar
+
+# Generated outputs
+generated_outputs/reports/
+generated_outputs/temp_heatmaps/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

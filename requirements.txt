@@ -1,0 +1,28 @@
+# CouncilAI CT Module — runtime dependencies
+
+# ── Core CT image processing ───────────────────────────────────────────────────
+pydicom                 # DICOM loading + HU tag parsing (Modality=CT enforced)
+pylibjpeg               # compressed DICOM codec support
+pylibjpeg-libjpeg       # JPEG-compressed DICOM support
+opencv-python           # image processing, lung segmentation, LoG filters
+numpy                   # numerical operations
+Pillow                  # JPEG/PNG image loading
+scikit-image            # texture entropy (honeycombing/fibrosis scoring)
+
+# ── CT pretrained model (MedicalNet, Tencent, Apache 2.0) ─────────────────────
+# Architecture: 3D ResNet-10 pretrained on CT scan datasets (NOT X-ray)
+# Datasets:     LUNA16 (888 CT) + LIDC-IDRI (1018 CT) + 21 CT segmentation sets
+#
+# ⚠  Do NOT use torchxrayvision here — it is trained on chest X-rays (2D CXR)
+#    and produces invalid results when applied to CT scan slices.
+#
+# Install:
+#   pip install torch torchvision
+#   python setup_weights.py    ← downloads resnet_10_23dataset.pth (~47 MB)
+#
+# Without weights, CouncilAI automatically falls back to the classical HU-based
+# feature engine (LoG nodule detection + lung segmentation). The validator still
+# enforces Modality=CT and rejects X-ray (CR/DX) files in all cases.
+#
+torch
+torchvision
